@@ -51,9 +51,7 @@ jobs:
 
       - name: Verify transaction database
         run: |
-          test -s tx/examples/tx.jsonl
-          grep -c '"kind":"write"' tx/examples/tx.jsonl
-          python3 tx/tools/txdiff.py tx/tests/golden/tx.jsonl tx/examples/tx.jsonl || true
+          python3 tx/tools/check_uvm_trace.py tx/examples/tx.jsonl tx/tests/golden/uvm_tx.jsonl
 
       - name: Upload tx database
         uses: actions/upload-artifact@v4
