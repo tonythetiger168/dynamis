@@ -37,13 +37,14 @@ everything here runs as-is.
 ```bash
 UVM=https://codeload.github.com/accellera-official/uvm-core/tar.gz/refs/heads/main
 curl -sL -o uvm.tgz $UVM && mkdir -p uvm && tar xzf uvm.tgz -C uvm --strip-components=1
+# Keep the copy next to uvm_dpi.h and the other quoted C/C++ includes.
 sed 's|#include "uvm_hdl.c"|/* excluded: no vendor backend */|' \
-    uvm/src/dpi/uvm_dpi.cc > uvm_dpi_patched.cc
+    uvm/src/dpi/uvm_dpi.cc > uvm/src/dpi/uvm_dpi_patched.cc
 
 verilator --binary --timing -Wno-fatal -j 4 \
   +define+UVM_HDL_NO_DPI \
   +incdir+$PWD/uvm/src +incdir+$PWD/uvm/src/macros \
-  uvm/src/uvm_pkg.sv uvm_dpi_patched.cc \
+  uvm/src/uvm_pkg.sv uvm/src/dpi/uvm_dpi_patched.cc \
   tx/src/tx_pkg.sv tx/src/uvm_tx_pkg.sv tx/src/txdpi.cpp \
   tx/examples/uvm_tx_tb.sv -o Vuvm
 ./obj_dir/Vuvm        # -> tx.jsonl (4x write + 1x done)
