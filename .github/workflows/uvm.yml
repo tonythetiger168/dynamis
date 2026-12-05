@@ -27,7 +27,11 @@ jobs:
 
       - name: Fetch UVM (IEEE 1800.2 core)
         run: |
-          curl -sL -o /tmp/uvm.tgz https://codeload.github.com/accellera-official/uvm-core/tar.gz/refs/heads/main
+          # Immutable commit for the Accellera 2020.3.1 release, not a moving branch.
+          uvm_rev=78c06547a2a0a29b3dc9dcafae62b75b2ff61544
+          curl --fail --silent --show-error --location --retry 2 -o /tmp/uvm.tgz \
+            "https://codeload.github.com/accellera-official/uvm-core/tar.gz/$uvm_rev"
+          printf 'Accellera UVM revision: %s\n' "$uvm_rev"
           mkdir -p /tmp/uvm && tar xzf /tmp/uvm.tgz -C /tmp/uvm --strip-components=1
 
       - name: Exclude vendor-only uvm_hdl.c (workaround #7)
@@ -47,7 +51,10 @@ jobs:
             uvm_tx_tb.sv -o Vuvm
 
       - name: Run simulation (records tx.jsonl via DPI)
-        run: cd tx/examples && ./obj_dir/Vuvm
+        run: |
+          cd tx/examples
+          rm -f -- tx.jsonl
+          ./obj_dir/Vuvm
 
       - name: Verify transaction database
         run: |
