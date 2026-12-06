@@ -3,14 +3,26 @@ name: uvm-experimental
 
 on:
   workflow_dispatch:      # manual trigger: full UVM build is ~30 min
+  # Temporary verification trigger for the existing repair draft only.
+  push:
+    branches: ['codex/fix-uvm-dpi-header-ci-20261129']
+    paths:
+      - '.github/workflows/uvm.yml'
+      - 'tx/**'
   schedule:
     - cron: '0 6 * * 0'   # weekly
+
+permissions:
+  contents: read
 
 jobs:
   uvm-tx:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Build Verilator 5.052 from source
         # apt verilator is 5.020: cannot link UVM 1800.2 forward class refs (V3LinkDot "Bad package link").
@@ -65,3 +77,4 @@ jobs:
         with:
           name: uvm-tx-jsonl
           path: tx/examples/tx.jsonl
+          retention-days: 1
