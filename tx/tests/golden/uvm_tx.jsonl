@@ -1,0 +1,5 @@
+{"kind":"write","t":0,"payload":"addr=3,data=48"}
+{"kind":"write","t":0,"payload":"addr=8,data=128"}
+{"kind":"write","t":0,"payload":"addr=13,data=208"}
+{"kind":"write","t":0,"payload":"addr=2,data=32"}
+{"kind":"done","t":0,"payload":"count=4"}

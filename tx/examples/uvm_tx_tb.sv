@@ -40,6 +40,8 @@ class my_monitor extends uvm_monitor;
   endfunction
   task run_phase(uvm_phase phase);
     int i;                             // deterministic: CI-diffable
+    i = 0;
+    phase.raise_objection(this);
     repeat (4) begin
       #10;
       capture_one((i * 5 + 3) % 16);
@@ -47,6 +49,7 @@ class my_monitor extends uvm_monitor;
     end
     uvm_tx::capture_fields("done", "count=4");
     uvm_tx::close();
+    phase.drop_objection(this);
   endtask
 endclass
 
