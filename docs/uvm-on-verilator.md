@@ -41,7 +41,7 @@ curl -sL -o uvm.tgz $UVM && mkdir -p uvm && tar xzf uvm.tgz -C uvm --strip-compo
 sed 's|#include "uvm_hdl.c"|/* excluded: no vendor backend */|' \
     uvm/src/dpi/uvm_dpi.cc > uvm/src/dpi/uvm_dpi_patched.cc
 
-verilator --binary --timing -Wno-fatal -j 4 \
+verilator --binary --timing --vpi -Wno-fatal -j 4 \
   +define+UVM_HDL_NO_DPI \
   +incdir+$PWD/uvm/src +incdir+$PWD/uvm/src/macros \
   uvm/src/uvm_pkg.sv uvm/src/dpi/uvm_dpi_patched.cc \
