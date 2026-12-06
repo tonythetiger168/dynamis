@@ -3,12 +3,6 @@ name: uvm-experimental
 
 on:
   workflow_dispatch:      # manual trigger: full UVM build is ~30 min
-  # Temporary verification trigger for the existing repair draft only.
-  push:
-    branches: ['codex/fix-uvm-dpi-header-ci-20261129']
-    paths:
-      - '.github/workflows/uvm.yml'
-      - 'tx/**'
   schedule:
     - cron: '0 6 * * 0'   # weekly
 
